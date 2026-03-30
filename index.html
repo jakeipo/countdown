@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Beta Launch Countdown</title>
+  <style>
+    body {
+      background: #181c24;
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 2rem;
+      font-size: 2rem;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .countdown-value {
+      font-size: 6rem;
+      font-weight: bold;
+      color: #7CFC98;
+    }
+
+    .countdown-label {
+      font-size: 1rem;
+      /* color: #aaa; */
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .countdown {
+        font-size: 1rem;
+        gap: 1rem;
+      }
+
+      .countdown-value {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="countdown" id="countdown">
+    <div class="countdown-item">
+      <span class="countdown-value" id="hours">0</span>
+      <span class="countdown-label">Hours</span>
+    </div>
+    <div class="countdown-item">
+      <span class="countdown-value" id="minutes">0</span>
+      <span class="countdown-label">Minutes</span>
+    </div>
+    <div class="countdown-item">
+      <span class="countdown-value" id="seconds">0</span>
+      <span class="countdown-label">Seconds</span>
+    </div>
+  </div>
+  <h1>Public Beta Launch</h1>
+  <script>
+
+    const launchDate = new Date('2026-04-01T10:00:00');
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = launchDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<span style="font-size:2rem;color:#00e6d0;">The Public Beta is Live!</span>';
+        return;
+      }
+
+      let totalSeconds = Math.floor(diff / 1000);
+      let hours = Math.floor(totalSeconds / 3600);
+      let minutes = Math.floor((totalSeconds % 3600) / 60);
+      let seconds = totalSeconds % 60;
+
+      function pad2(n) { return n.toString().padStart(2, '0'); }
+      document.getElementById('hours').textContent = pad2(hours);
+      document.getElementById('minutes').textContent = pad2(minutes);
+      document.getElementById('seconds').textContent = pad2(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+
+</html>
